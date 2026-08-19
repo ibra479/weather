@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#07052b] text-white">
+
+<div class="max-w-7xl mx-auto px-8 py-8">
+    <nav class="flex justify-between items-center">
+        <img src="/weather-app-main/assets/images/logo.svg" alt="">
+        <button class="bg-[#2b2948] px-5 py-2 rounded-lg flex gap-2 cursor-pointer items-center hover:bg-[#3a365b] duration-300">
+            <img src="/weather-app-main/assets/images/icon-units.svg" alt="">
+            Units
+            <img src="/weather-app-main/assets/images/icon-dropdown.svg" alt="">
+        </button>
+    </nav>
+
+    <h1 class="text-6xl font-bold text-center mt-20">
+        How's the sky looking today?
+    </h1>
+    <div class="flex justify-center gap-4 mt-12">
+        <input
+            id="cityInput"
+            type="text"
+            placeholder="Search for a place..."
+            class="w-[450px] bg-[#2b2948] p-4 rounded-xl outline-none">
+        <button
+            onclick="searchWeather()"
+            class="bg-indigo-500 cursor-pointer px-8 rounded-xl hover:bg-indigo-700 duration-300">
+            Search
+        </button>
+    </div>
+    <div class="grid grid-cols-3 gap-8 mt-12">
+        <div class="col-span-2">
+            <div class="bg-gradient-to-r from-indigo-500 via-blue-500 to-indigo-700 rounded-3xl p-10 h-64 flex justify-between items-center">
+                <div>
+                    <h2 id="cityName" class="text-4xl font-bold">
+                        Berlin, Germany
+                    </h2>
+                    <p id="date" class="mt-3 text-gray-200">
+                        Tuesday, Aug 5, 2025
+                    </p>
+                </div>
+                <div class="text-center">
+                    <img class="h-30" src="/weather-app-main/assets/images/icon-sunny.webp" alt="">
+                </div>
+                <h1 id="temp" class="text-8xl font-bold">
+                    68°
+                </h1>
+            </div>
+            <div class="grid grid-cols-4 gap-4 mt-6">
+                <div class="bg-[#2b2948] rounded-xl p-6">
+                    <p class="text-gray-400">Feels Like</p>
+                    <h2 id="feelsLike" class="text-4xl mt-4">
+                        64°
+                    </h2>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-6">
+                    <p class="text-gray-400">Humidity</p>
+                    <h2 id="humidity" class="text-4xl mt-4">
+                        46%
+                    </h2>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-6">
+                    <p class="text-gray-400">Wind</p>
+                    <h2 id="wind" class="text-4xl mt-4">
+                        9 mph
+                    </h2>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-6">
+                    <p class="text-gray-400">Precipitation</p>
+                    <h2 id="rain" class="text-4xl mt-4">
+                        0 in
+                    </h2>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold mt-10 mb-5">
+                Daily Forecast
+            </h2>
+            <div class="grid grid-cols-7 gap-4">
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Tue</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-rain.webp" alt="">
+                    <p class="mt-4">68°</p>
+                    <p class="text-gray-400">57°</p>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Wed</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-drizzle.webp" alt="">
+                    <p class="mt-4">70°</p>
+                    <p class="text-gray-400">59°</p>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Thu</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-sunny.webp" alt="">
+                    <p class="mt-4">75°</p>
+                    <p class="text-gray-400">57°</p>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Fri</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-partly-cloudy.webp" alt="">
+                    <p class="mt-4">77°</p>
+                    <p class="text-gray-400">55°</p>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Sat</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-storm.webp" alt="">
+                    <p class="mt-4">70°</p>
+                    <p class="text-gray-400">59°</p>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Sun</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-snow.webp" alt="">
+                    <p class="mt-4">77°</p>
+                    <p class="text-gray-400">61°</p>
+                </div>
+                <div class="bg-[#2b2948] rounded-xl p-4 text-center">
+                    <p>Mon</p>
+                    <img class="h-16 mx-auto" src="/weather-app-main/assets/images/icon-fog.webp" alt="">
+                    <p class="mt-4">75°</p>
+                    <p class="text-gray-400">59°</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-[#2b2948] rounded-3xl p-6 h-[650px] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-6">Hourly Forecast</h2>
+            <div class="space-y-4">
+                <div class="bg-[#3a365b] rounded-xl items-center p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-overcast.webp" alt="">3 PM</span>
+                    <span>68°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-partly-cloudy.webp" alt="">4 PM</span>
+                    <span>68°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-sunny.webp" alt="">4 PM</span>
+                    <span>68°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-overcast.webp" alt="">6 PM</span>
+                    <span>66°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-drizzle.webp" alt="">
+                        7 PM
+                    </span>
+                    <span>66°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-fog.webp" alt="">
+                        8 PM
+                    </span>
+                    <span>64°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-snow.webp" alt="">
+                        9 PM
+                    </span>
+                    <span>63°</span>
+                </div>
+                <div class="bg-[#3a365b] rounded-xl p-4 flex justify-between">
+                    <span class="flex gap-2 items-center">
+                        <img class="h-7" src="/weather-app-main/assets/images/icon-overcast.webp" alt="">
+                        10 PM
+                    </span>
+                    <span>63°</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+let input = document.querySelector("#cityInput");
+let city = document.querySelector("#cityName");
+let date = document.querySelector("#date");
+let temp = document.querySelector("#temp");
+let feels = document.querySelector("#feelsLike");
+let humidity = document.querySelector("#humidity");
+let wind = document.querySelector("#wind");
+let rain = document.querySelector("#rain");
+
+async function searchWeather() {
+
+    let place = input.value;
+
+    let latitude;
+    let longitude;
+    let country;
+
+    if (place == "Lagos") {
+        latitude = 6.5244;
+        longitude = 3.3792;
+        country = "Nigeria";
+    }
+
+    else if (place == "Abuja") {
+        latitude = 9.0765;
+        longitude = 7.3986;
+        country = "Nigeria";
+    }
+
+    else if (place == "London") {
+        latitude = 51.5072;
+        longitude = -0.1276;
+        country = "England";
+    }
+
+    else if (place == "Berlin") {
+        latitude = 52.5200;
+        longitude = 13.4050;
+        country = "Germany";
+    }
+
+    else {
+        city.innerHTML = "City not found";
+        temp.innerHTML = "--";
+        feels.innerHTML = "--";
+        humidity.innerHTML = "--";
+        wind.innerHTML = "--";
+        rain.innerHTML = "--";
+        date.innerHTML = "";
+        input.value = "";
+        return;
+    }
+
+    const url =
+        "https://api.open-meteo.com/v1/forecast?latitude=" +
+        latitude +
+        "&longitude=" +
+        longitude +
+        "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m";
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    city.innerHTML = place + ", " + country;
+    temp.innerHTML = data.current.temperature_2m + "°";
+    feels.innerHTML = data.current.apparent_temperature + "°";
+    humidity.innerHTML = data.current.relative_humidity_2m + "%";
+    wind.innerHTML = data.current.wind_speed_10m + " km/h";
+    rain.innerHTML = "0 mm";
+    
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
